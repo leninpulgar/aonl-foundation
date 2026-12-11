@@ -26,6 +26,10 @@
     }
 
     .aonlf {
+        container-type: inline-size;
+        container-name: aonlf;
+        width: 100%;
+        overflow-x: clip;
         font-size: 16px;
         line-height: 1.5;
         font-family: var(--sans);
@@ -114,7 +118,8 @@
 
     .aonlf .section-title {
         font-family: var(--serif);
-        font-size: clamp(1.6em, 2.8vw, 2.25em);
+        font-size: clamp(1.5em, 2.8vw, 2.25em);
+        font-size: clamp(1.5em, 3.2cqi, 2.25em);
         font-weight: 400;
         color: var(--navy);
         line-height: 1.15;
@@ -291,20 +296,23 @@
     /* ════════════════════════════════════════════
    HERO SLIDER
 ════════════════════════════════════════════ */
-    .aonlf .aonlf-hero {
+    .aonlf.aonlf section.aonlf-hero {
         position: relative;
         width: 100%;
-        height: 38em;
-        max-height: 80vh;
+        min-height: 32em;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr;
         overflow: hidden;
         background: var(--navy);
     }
 
     .aonlf .aonlf-slide {
-        position: absolute;
-        inset: 0;
+        grid-area: 1 / 1;
+        position: relative;
         opacity: 0;
         visibility: hidden;
+        pointer-events: none;
         transition: opacity 0.9s ease;
         z-index: 0;
     }
@@ -312,6 +320,7 @@
     .aonlf .aonlf-slide.is-active {
         opacity: 1;
         visibility: visible;
+        pointer-events: auto;
         z-index: 1;
     }
 
@@ -322,7 +331,7 @@
         height: 100%;
     }
 
-    .aonlf .aonlf-slide__media img {
+    .aonlf .aonlf-slide__media img.aonlf-img {
         width: 100%;
         height: 100%;
         object-fit: cover;
@@ -347,7 +356,7 @@
         max-width: 1180px;
         height: 100%;
         margin: 0 auto;
-        padding: 0 3.5em;
+        padding: 4.25em 5.25em 4.75em;
         display: flex;
         flex-direction: column;
         justify-content: center;
@@ -380,7 +389,8 @@
     .aonlf .aonlf-slide__title {
         font-family: var(--serif);
         font-weight: 700;
-        font-size: clamp(1.8em, 3.6vw, 2.6em);
+        font-size: clamp(1.6em, 3.2vw, 2.5em);
+        font-size: clamp(1.6em, 3.4cqi, 2.5em);
         line-height: 1.15;
         color: var(--white);
         margin-bottom: 0.55em;
@@ -429,10 +439,10 @@
         top: 50%;
         transform: translateY(-50%);
         z-index: 3;
-        width: 2.75em;
-        height: 2.75em;
+        width: 2.5em;
+        height: 2.5em;
         border-radius: 50%;
-        background: rgba(255, 255, 255, 0.12);
+        background: rgba(0, 40, 85, 0.45);
         border: 1px solid rgba(255, 255, 255, 0.35);
         color: var(--white);
         display: flex;
@@ -443,7 +453,7 @@
     }
 
     .aonlf .aonlf-hero__arrow:hover {
-        background: rgba(255, 255, 255, 0.22);
+        background: rgba(0, 40, 85, 0.78);
     }
 
     .aonlf .aonlf-hero__arrow svg {
@@ -452,18 +462,18 @@
     }
 
     .aonlf .aonlf-hero__arrow--prev {
-        left: 1.5em;
+        left: 1.125em;
     }
 
     .aonlf .aonlf-hero__arrow--next {
-        right: 1.5em;
+        right: 1.125em;
     }
 
     .aonlf .aonlf-hero__dots {
         position: absolute;
         z-index: 3;
         left: 50%;
-        bottom: 1.75em;
+        bottom: 1.5em;
         transform: translateX(-50%);
         display: flex;
         gap: 0.6em;
@@ -512,18 +522,29 @@
     /* ════════════════════════════════════════════
    MISSION & VISION
 ════════════════════════════════════════════ */
-    .aonlf .aonlf-mv {
+    .aonlf.aonlf section.aonlf-mv {
         padding: 0;
     }
 
     .aonlf .aonlf-mv__grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        min-height: 32em;
+        min-height: 30em;
     }
 
     .aonlf .aonlf-mv__media {
         position: relative;
+        overflow: hidden;
+        min-height: 22em;
+    }
+
+    .aonlf .aonlf-mv__media img.aonlf-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
     }
 
     .aonlf .aonlf-mv__text {
@@ -578,7 +599,7 @@
     /* ════════════════════════════════════════════
    REUSABLE DONATION CONTENT BLOCK
 ════════════════════════════════════════════ */
-    .aonlf .aonlf-donate-block {
+    .aonlf.aonlf section.aonlf-donate-block {
         position: relative;
         background: var(--navy);
         overflow: hidden;
@@ -610,7 +631,8 @@
 
     .aonlf .aonlf-donate-block__headline {
         font-family: var(--serif);
-        font-size: clamp(1.6em, 3vw, 2.1em);
+        font-size: clamp(1.5em, 3vw, 2.1em);
+        font-size: clamp(1.5em, 3cqi, 2.1em);
         font-weight: 400;
         color: var(--white);
         line-height: 1.2;
@@ -627,16 +649,28 @@
 
     .aonlf .aonlf-donate-block__media {
         position: relative;
+        overflow: hidden;
+        min-height: 22em;
+    }
+
+    .aonlf .aonlf-donate-block__media img.aonlf-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        object-fit: cover;
     }
 
     /* ════════════════════════════════════════════
    IMAGE HELPERS
    (Sustituyen a los placeholders .aonlf-photo)
 ════════════════════════════════════════════ */
-    .aonlf .aonlf-img {
+    .aonlf img.aonlf-img {
         width: 100%;
         height: 100%;
         min-height: 16em;
+        max-width: 100%;
         object-fit: cover;
         display: block;
     }
@@ -644,7 +678,7 @@
     /* ════════════════════════════════════════════
    FOUNDATION BULLETIN / NEWS (near top of the page)
 ════════════════════════════════════════════ */
-    .aonlf .aonlf-news {
+    .aonlf.aonlf section.aonlf-news {
         background: var(--off-white);
         padding: 2em 3.5em;
     }
@@ -775,7 +809,8 @@
         font-family: var(--serif);
         font-size: 1.05em;
         color: var(--navy);
-        min-width: 11em;
+        flex: 0 0 11em;
+        min-width: 0;
     }
 
     .aonlf .aonlf-who__group-desc {
@@ -933,6 +968,7 @@
     .aonlf .aonlf-newsletter__title {
         font-family: var(--serif);
         font-size: clamp(1.5em, 2.6vw, 2em);
+        font-size: clamp(1.5em, 3cqi, 2em);
         font-weight: 400;
         color: var(--white);
         margin-bottom: 1.1em;
@@ -1096,7 +1132,7 @@
         appearance: none;
         width: 100%;
         min-height: 48px;
-        padding: 0.75rem 0.95rem;
+        padding: 0.75em 0.95em;
         font: inherit;
         font-size: max(1rem, 1em);
         color: var(--navy);
@@ -1427,25 +1463,49 @@
     }
 
     /* ════════════════════════════════════════════
-   RESPONSIVE
+   RESPONSIVE (Container Queries para Drupal + Media Queries de respaldo)
 ════════════════════════════════════════════ */
-    @media (max-width: 900px) {
-        .aonlf .aonlf-mv__grid {
-            grid-template-columns: 1fr;
+    @container aonlf (max-width: 960px) {
+        .aonlf.aonlf section {
+            padding: 3.5em 2.25em;
         }
 
-        .aonlf .aonlf-mv__media {
-            min-height: 18em;
+        .aonlf.aonlf section.aonlf-hero,
+        .aonlf.aonlf section.aonlf-mv,
+        .aonlf.aonlf section.aonlf-donate-block {
+            padding: 0;
         }
 
-        .aonlf .aonlf-donate-block__grid {
-            grid-template-columns: 1fr;
+        .aonlf.aonlf section.aonlf-news {
+            padding: 1.75em 2.25em;
         }
 
-        .aonlf .aonlf-donate-block__media {
-            min-height: 16em;
+        .aonlf .aonlf-mv__text,
+        .aonlf .aonlf-donate-block__text {
+            padding: 2.75em 2.25em;
         }
 
+        .aonlf .aonlf-who__grid,
+        .aonlf .aonlf-impact__grid,
+        .aonlf .aonlf-give__grid {
+            gap: 2.25em;
+        }
+
+        .aonlf .aonlf-who__group-name {
+            flex-basis: 9.5em;
+        }
+    }
+
+    @container aonlf (max-width: 820px) {
+        .aonlf .aonlf-slide__media::after {
+            background: linear-gradient(90deg,
+                    rgba(0, 40, 85, 0.96) 0%,
+                    rgba(0, 40, 85, 0.9) 55%,
+                    rgba(0, 40, 85, 0.6) 100%);
+        }
+
+        .aonlf .aonlf-mv__grid,
+        .aonlf .aonlf-donate-block__grid,
         .aonlf .aonlf-who__grid,
         .aonlf .aonlf-impact__grid,
         .aonlf .aonlf-give__grid {
@@ -1453,10 +1513,18 @@
             gap: 2em;
         }
 
+        .aonlf .aonlf-mv__grid,
+        .aonlf .aonlf-donate-block__grid {
+            gap: 0;
+        }
+
+        .aonlf .aonlf-mv__media,
+        .aonlf .aonlf-donate-block__media,
         .aonlf .aonlf-who__media,
         .aonlf .aonlf-impact__media,
         .aonlf .aonlf-give__media {
             aspect-ratio: 16 / 9;
+            min-height: 16em;
         }
 
         .aonlf .aonlf-footer__grid {
@@ -1464,35 +1532,57 @@
         }
     }
 
-    @media (max-width: 768px) {
+    @container aonlf (max-width: 680px) {
         .aonlf.aonlf section {
-            padding: 3em 1.75em;
+            padding: 2.75em 1.5em;
         }
 
-        .aonlf .aonlf-hero {
-            height: 32em;
+        .aonlf.aonlf section.aonlf-hero,
+        .aonlf.aonlf section.aonlf-mv,
+        .aonlf.aonlf section.aonlf-donate-block {
+            padding: 0;
+        }
+
+        .aonlf.aonlf section.aonlf-news {
+            padding: 1.5em;
+        }
+
+        .aonlf.aonlf section.aonlf-hero {
+            min-height: 28em;
         }
 
         .aonlf .aonlf-slide__content {
-            padding: 0 1.75em;
+            padding: 2.75em 1.5em 4.75em;
         }
 
         .aonlf .aonlf-hero__arrow {
-            display: none;
+            top: auto;
+            bottom: 1.1em;
+            transform: none;
+            width: 2.25em;
+            height: 2.25em;
+        }
+
+        .aonlf .aonlf-hero__arrow--prev {
+            left: 1.5em;
+        }
+
+        .aonlf .aonlf-hero__arrow--next {
+            right: 1.5em;
+        }
+
+        .aonlf .aonlf-hero__dots {
+            bottom: 1.85em;
         }
 
         .aonlf .aonlf-mv__text,
         .aonlf .aonlf-donate-block__text {
-            padding: 2.5em 1.75em;
+            padding: 2.25em 1.5em;
         }
 
         .aonlf .aonlf-floating-donate {
             right: 1em;
             bottom: 1em;
-        }
-
-        .aonlf .aonlf-news {
-            padding: 1.5em 1.75em;
         }
 
         .aonlf .aonlf-news__inner {
@@ -1509,6 +1599,10 @@
         .aonlf .aonlf-who__group {
             flex-direction: column;
             gap: 0.25em;
+        }
+
+        .aonlf .aonlf-who__group-name {
+            flex: none;
         }
 
         .aonlf .aonlf-give__row {
@@ -1531,7 +1625,143 @@
         }
 
         .aonlf .aonlf-footer {
-            padding: 2.5em 1.75em 1.5em;
+            padding: 2.5em 1.5em 1.5em;
+        }
+
+        .aonlf .aonlf-footer__grid {
+            grid-template-columns: 1fr;
+            gap: 2em;
+        }
+
+        .aonlf .aonlf-footer__bottom {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    @media (max-width: 900px) {
+        .aonlf .aonlf-mv__grid,
+        .aonlf .aonlf-donate-block__grid,
+        .aonlf .aonlf-who__grid,
+        .aonlf .aonlf-impact__grid,
+        .aonlf .aonlf-give__grid {
+            grid-template-columns: 1fr;
+            gap: 2em;
+        }
+
+        .aonlf .aonlf-mv__grid,
+        .aonlf .aonlf-donate-block__grid {
+            gap: 0;
+        }
+
+        .aonlf .aonlf-mv__media,
+        .aonlf .aonlf-donate-block__media,
+        .aonlf .aonlf-who__media,
+        .aonlf .aonlf-impact__media,
+        .aonlf .aonlf-give__media {
+            aspect-ratio: 16 / 9;
+            min-height: 16em;
+        }
+
+        .aonlf .aonlf-footer__grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .aonlf.aonlf section {
+            padding: 2.75em 1.5em;
+        }
+
+        .aonlf.aonlf section.aonlf-hero,
+        .aonlf.aonlf section.aonlf-mv,
+        .aonlf.aonlf section.aonlf-donate-block {
+            padding: 0;
+        }
+
+        .aonlf.aonlf section.aonlf-news {
+            padding: 1.5em;
+        }
+
+        .aonlf.aonlf section.aonlf-hero {
+            min-height: 28em;
+        }
+
+        .aonlf .aonlf-slide__content {
+            padding: 2.75em 1.5em 4.75em;
+        }
+
+        .aonlf .aonlf-hero__arrow {
+            top: auto;
+            bottom: 1.1em;
+            transform: none;
+            width: 2.25em;
+            height: 2.25em;
+        }
+
+        .aonlf .aonlf-hero__arrow--prev {
+            left: 1.5em;
+        }
+
+        .aonlf .aonlf-hero__arrow--next {
+            right: 1.5em;
+        }
+
+        .aonlf .aonlf-hero__dots {
+            bottom: 1.85em;
+        }
+
+        .aonlf .aonlf-mv__text,
+        .aonlf .aonlf-donate-block__text {
+            padding: 2.25em 1.5em;
+        }
+
+        .aonlf .aonlf-floating-donate {
+            right: 1em;
+            bottom: 1em;
+        }
+
+        .aonlf .aonlf-news__inner {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 1.5em;
+        }
+
+        .aonlf .aonlf-news__link {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .aonlf .aonlf-who__group {
+            flex-direction: column;
+            gap: 0.25em;
+        }
+
+        .aonlf .aonlf-who__group-name {
+            flex: none;
+        }
+
+        .aonlf .aonlf-give__row {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.5em;
+        }
+
+        .aonlf .aonlf-newsletter__form-wrap {
+            padding: 1.5em;
+        }
+
+        .aonlf .aonlf-newsletter__form-wrap .email-registration-form .section.contact,
+        .aonlf .aonlf-newsletter__form-wrap .email-registration-form .field .checkboxes {
+            grid-template-columns: 1fr;
+        }
+
+        .aonlf .aonlf-newsletter__form-wrap .email-registration-form .btn-group .btn-submit-email {
+            width: 100%;
+        }
+
+        .aonlf .aonlf-footer {
+            padding: 2.5em 1.5em 1.5em;
         }
 
         .aonlf .aonlf-footer__grid {
@@ -1641,11 +1871,11 @@
                         <!-- <a class="aonlf-btn aonlf-btn--gold" href="https://ams.aha.org/eweb/DynamicPage.aspx?WebCode=ProdDetailAdd&amp;ivd_prc_prd_key=9adefb12-f57e-44d3-9859-72faecfd2d5d" target="_blank" rel="noopener">
                             Donate Now
                         </a> -->
-                        <a class="aonlf-btn aonlf-btn--gold" href="https://ams.aha.org/eweb/DynamicPage.aspx?WebCode=ProdDetailAdd&ivd_prc_prd_key=9adefb12-f57e-44d3-9859-72faecfd2d5d" target="_blank" rel="noopener">
+                        <a class="aonlf-btn aonlf-btn--gold" href="https://secure.qgiv.com/for/affnlrae/" target="_blank" rel="noopener">
                             Donate Now
                         </a>
                         <!-- Ir a subpágina de Misión y Visión (ajustar ruta real) -->
-                        <a class="aonlf-btn aonlf-btn--outline" href="/mission-vision">
+                        <a class="aonlf-btn aonlf-btn--outline" href="https://foundation.aonl.org/about">
                             Learn More
                         </a>
                     </div>
@@ -1665,11 +1895,11 @@
                          View open scholarships and research grant opportunities.
                     </p>
                     <div class="aonlf-slide__ctas">
-                        <a class="aonlf-btn aonlf-btn--gold" href="https://ams.aha.org/eweb/DynamicPage.aspx?WebCode=ProdDetailAdd&amp;ivd_prc_prd_key=9adefb12-f57e-44d3-9859-72faecfd2d5d" target="_blank" rel="noopener">
+                        <a class="aonlf-btn aonlf-btn--gold" href="https://secure.qgiv.com/for/affnlrae/" target="_blank" rel="noopener">
                             Donate Now
                         </a>
                         <!-- Ir a subpágina de Nuestro Impacto (ajustar ruta real) -->
-                        <a class="aonlf-btn aonlf-btn--outline" href="/our-impact">
+                        <a class="aonlf-btn aonlf-btn--outline" href="https://foundation.aonl.org/reports">
                             See Our Impact
                         </a>
                     </div>
@@ -1689,11 +1919,11 @@
                         Learn about the many ways to support the Foundation's mission today.
                     </p>
                     <div class="aonlf-slide__ctas">
-                        <a class="aonlf-btn aonlf-btn--gold" href="https://ams.aha.org/eweb/DynamicPage.aspx?WebCode=ProdDetailAdd&amp;ivd_prc_prd_key=9adefb12-f57e-44d3-9859-72faecfd2d5d" target="_blank" rel="noopener">
+                        <a class="aonlf-btn aonlf-btn--gold" href="https://secure.qgiv.com/for/affnlrae/" target="_blank" rel="noopener">
                             Donate Now
                         </a>
                         <!-- Ir a subpágina de Ways to Give (ajustar ruta real) -->
-                        <a class="aonlf-btn aonlf-btn--outline" href="/ways-to-give">
+                        <a class="aonlf-btn aonlf-btn--outline" href="#ways-to-give">
                             Ways to Give
                         </a>
                     </div>
@@ -1738,7 +1968,7 @@
                 <p class="aonlf-news__headline">Read the Latest Foundation Bulletin</p>
                 <p class="aonlf-news__text">The Foundation Bulletin is a quarterly newsletter that shares the latest updates.</p>
             </div>
-            <a class="aonlf-news__link" href="https://sponsors.aha.org/index.php/email/emailWebview?email=NzEwLVpMTC02NTEAAAGjcUyQYUJOb5YbHGc35CS3pU5HXYbSTBv7ukNX4ESmz8k9cnibNa3AfEIlw2pI6uY9ysnnyVJW2Kn1PSB5cExjyLR740TVy00KFQ0" target="_blank" rel="noopener">
+            <a class="aonlf-news__link" href="https://foundation.aonl.org/about/newsletters" target="_blank" rel="noopener">
                 Read the Bulletin
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10" /></svg>
             </a>
@@ -1767,6 +1997,7 @@
                         A healthier tomorrow advanced through nursing leadership.
                     </p>
                 </div>
+                <a class="aonlf-give-card__link" style="margin-top:2em;color:#fff;font-size:1.1em" href="https://foundation.aonl.org/about" style="font-weight:600;">Learn more →</a>
             </div>
         </div>
     </section>
@@ -1840,6 +2071,7 @@
                             <div>
                                 <p class="aonlf-impact__item-title">Research Grants</p>
                                 <p class="aonlf-impact__item-desc">Funding studies that advance nursing leadership and health systems science.</p>
+                                <a class="aonlf-give-card__link" href="https://foundation.aonl.org/research/foundation-research" style="font-weight:600;">Learn more →</a>
                             </div>
                         </div>
                         <div class="aonlf-impact__item">
@@ -1847,6 +2079,7 @@
                             <div>
                                 <p class="aonlf-impact__item-title">Scholarships</p>
                                 <p class="aonlf-impact__item-desc">Supporting nurse leaders.</p>
+                                <a class="aonlf-give-card__link" href="https://foundation.aonl.org/financialaid" style="font-weight:600;">Learn more →</a>
                             </div>
                         </div>
                         <div class="aonlf-impact__item">
@@ -1854,12 +2087,12 @@
                             <div>
                                 <p class="aonlf-impact__item-title">Think Tanks &amp; Leadership Symposiums</p>
                                 <p class="aonlf-impact__item-desc">Convening nurse leaders to address critical topics facing the nursing profession and healthcare.</p>
+                                <a class="aonlf-give-card__link" href="https://foundation.aonl.org/leadership-think-tanks" style="font-weight:600;">Learn more →</a>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Ir a subpágina de Nuestro Impacto (ajustar ruta real) -->
-                    <a class="aonlf-give-card__link" href="/our-impact" style="font-weight:600;">See our full impact →</a>
+                    <!-- <a class="aonlf-give-card__link" href="/our-impact" style="font-weight:600;">See our full impact →</a> -->
                 </div>
             </div>
         </div>
@@ -1881,7 +2114,7 @@
 
             <div class="aonlf-give__grid">
                 <div class="aonlf-give__media">
-                    <img class="aonlf-img" src="https://foundation.aonl.org/sites/default/files/2026-12/Advocate-Health-Team-HOB.jpeg" alt="Community of donors and nurse leaders celebrating together">
+                    <img class="aonlf-img" src="https://foundation.aonl.org/sites/default/files/2026-12/04_MON%203-30-26%20Opening%20Keynote%208am-930am-00350.jpg" alt="Community of donors and nurse leaders celebrating together">
                 </div>
                 <div class="aonlf-give__list">
                     <div class="aonlf-give__row">
@@ -1889,14 +2122,14 @@
                             <p class="aonlf-give__row-title">One-Time Gift</p>
                             <p class="aonlf-give__row-desc">Make an immediate impact with a single donation of any size.</p>
                         </div>
-                        <a class="aonlf-give__row-link" href="https://ams.aha.org/eweb/DynamicPage.aspx?WebCode=ProdDetailAdd&amp;ivd_prc_prd_key=9adefb12-f57e-44d3-9859-72faecfd2d5d" target="_blank" rel="noopener">Give now →</a>
+                        <a class="aonlf-give__row-link" href="https://secure.qgiv.com/for/affnlrae/" target="_blank" rel="noopener">Give now →</a>
                     </div>
                     <div class="aonlf-give__row">
                         <div>
                             <p class="aonlf-give__row-title">Recurring Giving</p>
                             <p class="aonlf-give__row-desc">Provide ongoing support with a monthly, quarterly, or yearly gift that sustains the Foundation throughout the year.</p>
                         </div>
-                        <a class="aonlf-give__row-link" href="https://ams.aha.org/eweb/DynamicPage.aspx?WebCode=ProdDetailAdd&amp;ivd_prc_prd_key=9adefb12-f57e-44d3-9859-72faecfd2d5d" target="_blank" rel="noopener">Give monthly →</a>
+                        <a class="aonlf-give__row-link" href="https://foundation.aonl.org/becomeamonthlydonor" target="_blank" rel="noopener">Give monthly →</a>
                     </div>
                     <div class="aonlf-give__row">
                         <div>
@@ -1904,7 +2137,7 @@
                             <p class="aonlf-give__row-desc">Collaborate with the Foundation to support your organization's strategic goals, contribute to research, fund scholarships, and engage with nurse leaders.</p>
                         </div>
                         <!-- Subpágina de Alianzas Corporativas (ajustar ruta real) -->
-                        <a class="aonlf-give__row-link" href="/ways-to-give/corporate-partnership">Contact us →</a>
+                        <a class="aonlf-give__row-link" href="https://foundation.aonl.org/support/corporate">Contact us →</a>
                     </div>
                     <div class="aonlf-give__row">
                         <div>
@@ -1912,7 +2145,7 @@
                             <p class="aonlf-give__row-desc">Make a lasting impact by including the AONL Foundation in your estate plan.</p>
                         </div>
                         <!-- Subpágina de Donaciones en Honor y Planificadas (ajustar ruta real) -->
-                        <a class="aonlf-give__row-link" href="/ways-to-give/tribute-and-planned-gifts">Learn more →</a>
+                        <a class="aonlf-give__row-link" href="https://foundation.aonl.org/support/planned-gifts">Learn more →</a>
                     </div>
                     <div class="aonlf-give__row">
                         <div>
@@ -1920,7 +2153,7 @@
                             <p class="aonlf-give__row-desc">A named scholarship allows a donor, family or organization to provide a scholarship opportunity to nurse leaders.</p>
                         </div>
                         <!-- Subpágina de Donaciones en Honor y Planificadas (ajustar ruta real) -->
-                        <a class="aonlf-give__row-link" href="/ways-to-give/tribute-and-planned-gifts">Learn more →</a>
+                        <a class="aonlf-give__row-link" href="https://foundation.aonl.org/scholarships/patf">Learn more →</a>
                     </div>
                 </div>
             </div>
@@ -1945,7 +2178,7 @@
                 </a>
             </div>
             <div class="aonlf-donate-block__media">
-                <img class="aonlf-img" src="https://foundation.aonl.org/sites/default/files/2026-12/04_MON%203-30-26%20Opening%20Keynote%208am-930am-00350.jpg" alt="Audience applauding at the AONL Opening Keynote">
+                <img class="aonlf-img" src="https://foundation.aonl.org/sites/default/files/2026-12/Advocate-Health-Team-HOB.jpeg" alt="Audience applauding at the AONL Opening Keynote">
             </div>
         </div>
     </section>
