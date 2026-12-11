@@ -2265,6 +2265,9 @@
                      jQuery('.email-registration-form .section.captcha').attr('style', 'display: none'); 
                     
                     Bloomerang.useKey('pub_0e7efbbb-081a-11e8-94a1-0a7fa948a058');
+                    // Evita que Bloomerang-v2.js redirija a staging-api / localhost cuando el dominio contiene "staging" o "localhost"
+                    Bloomerang.Api.Uri = 'https://api.bloomerang.co/';
+                    Bloomerang.Web.Uri = 'https://crm.bloomerang.co/';
 
         // Register proper callbacks for various stages/outcomes of submission
         Bloomerang.Widget.Email.OnSubmit = function (args) {
