@@ -1,13 +1,14 @@
 <style>
-    *,
-    *::before,
-    *::after {
+    /* Reset SOLO dentro del componente (antes era global y rompia header/footer de Drupal) */
+    :where(.aonlf) *,
+    :where(.aonlf) *::before,
+    :where(.aonlf) *::after {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
     }
 
-    :root {
+    .aonlf {
         --navy: #002855;
         --navy-mid: #003087;
         --accent: #C8102E;
@@ -25,6 +26,8 @@
     }
 
     .aonlf {
+        font-size: 16px;
+        line-height: 1.5;
         font-family: var(--sans);
         background: var(--white);
         color: var(--text-body);
@@ -88,7 +91,8 @@
         margin-bottom: 0.9em;
     }
 
-    .aonlf .section-kicker__line {
+    .aonlf .section-kicker::before {
+        content: "";
         width: 1.75em;
         height: 0.1875em;
         background: var(--accent);
@@ -96,7 +100,7 @@
         flex-shrink: 0;
     }
 
-    .aonlf .section-kicker--gold .section-kicker__line {
+    .aonlf .section-kicker--gold::before {
         background: var(--gold);
     }
 
@@ -325,7 +329,8 @@
         object-position: right center;
     }
 
-    .aonlf-slide__scrim {
+    .aonlf-slide__media::after {
+        content: "";
         position: absolute;
         inset: 0;
         background: linear-gradient(90deg,
@@ -1550,7 +1555,6 @@
             <div class="aonlf-slide__media">
                 <img class="aonlf-img" src="https://www.aonl.org/sites/default/files/2025-11/AONL2026-First-Time-Attendee.jpeg" alt="AONL Foundation award recognition on stage">
             </div>
-            <div class="aonlf-slide__scrim" aria-hidden="true"></div>
             <div class="aonlf-slide__content">
                 <div class="aonlf-slide__body">
                     <span class="aonlf-slide__eyebrow">AONL Foundation</span>
@@ -1583,7 +1587,6 @@
             <div class="aonlf-slide__media">
                 <img class="aonlf-img" src="https://foundation.aonl.org/sites/default/files/2026-11/03_PRECON%20Sun%204pm-6pm%20First%20Time%2C%20Regional%2C%20Prez%20Receptions-00314.jpg" alt="AONL Foundation booth at the exhibit hall">
             </div>
-            <div class="aonlf-slide__scrim" aria-hidden="true"></div>
             <div class="aonlf-slide__content">
                 <div class="aonlf-slide__body">
                     <span class="aonlf-slide__eyebrow">Scholarships &amp; Research</span>
@@ -1606,9 +1609,8 @@
 
         <div class="aonlf-slide" data-slide-index="2">
             <div class="aonlf-slide__media">
-                <img class="aonlf-img" src="https://raw.githubusercontent.com/leninpulgar/aonl-foundation/main/imgs/20_TUES 3-31-26 House of Bluse 630pm-830pm-00597.jpg" alt="Nurse leaders celebrating together at the AONL Foundation event">
+                <img class="aonlf-img" src="https://foundation.aonl.org/sites/default/files/2026-11/20_TUES%203-31-26%20House%20of%20Bluse%20630pm-830pm-00597.jpg" alt="Nurse leaders celebrating together at the AONL Foundation event">
             </div>
-            <div class="aonlf-slide__scrim" aria-hidden="true"></div>
             <div class="aonlf-slide__content">
                 <div class="aonlf-slide__body">
                     <span class="aonlf-slide__eyebrow">Join the Mission</span>
@@ -1679,7 +1681,7 @@
     <section class="aonlf-mv" id="mission-vision">
         <div class="aonlf-mv__grid">
             <div class="aonlf-mv__media">
-                <img class="aonlf-img" src="https://raw.githubusercontent.com/leninpulgar/aonl-foundation/main/imgs/example-1.jpg" alt="Nurse leaders celebrating an achievement together">
+                <img class="aonlf-img" src="https://foundation.aonl.org/sites/default/files/2026-11/2S7A9077.jpg" alt="Nurse leaders celebrating an achievement together">
             </div>
             <div class="aonlf-mv__text">
                 <div class="aonlf-mv__block">
@@ -1708,7 +1710,6 @@
             <div class="aonlf-who__grid">
                 <div>
                     <div class="section-kicker">
-                        <span class="section-kicker__line"></span>
                         <span class="section-kicker__text">Who We Support</span>
                     </div>
                     <h2 class="section-title">Nurse Leaders at Every Stage</h2>
@@ -1755,7 +1756,6 @@
                 </div>
                 <div>
                     <div class="section-kicker">
-                        <span class="section-kicker__line"></span>
                         <span class="section-kicker__text">Our Impact</span>
                     </div>
                     <h2 class="section-title">Programs Funded by Your Generosity</h2>
@@ -1801,7 +1801,6 @@
     <section class="gold-tint" id="ways-to-give">
         <div class="aonlf-inner">
             <div class="section-kicker section-kicker--gold">
-                <span class="section-kicker__line"></span>
                 <span class="section-kicker__text">Ways to Give</span>
             </div>
             <h2 class="section-title">Choose the Way You'd Like to Support Nurse Leaders</h2>
@@ -1899,12 +1898,12 @@
    (Quick Links + compliance content are placeholders —
    final items pending Tina & Erica / nav simplification)
 ════════════════════════════════════════════ -->
-    <footer class="aonlf-footer">
+    <!-- <footer class="aonlf-footer">
         <div class="aonlf-inner">
             <div class="aonlf-footer__grid">
                 <div>
                     <img src="https://www.aonl.org/sites/default/files/styles/edp_logo/public/aone/AONL_Logo_Hor__WHT_0.png?itok=ZmFEo6nw" alt="" srcset="">
-                    <!-- <p class="aonlf-footer__brand">AONL Foundation</p> -->
+                    <p class="aonlf-footer__brand">AONL Foundation</p>
                     <p class="aonlf-footer__tagline">
                         Advancing a healthier tomorrow through nursing leadership — funding research,
                         scholarships and leadership development nationwide.
@@ -1941,7 +1940,7 @@
                 </ul>
             </div>
         </div>
-    </footer>
+    </footer> -->
 
     <script>
     (function () {
