@@ -1815,6 +1815,105 @@
             transform: none;
         }
     }
+
+    /* ════════════════════════════════════════════
+   FIXES MOBILE
+════════════════════════════════════════════ */
+
+/* 1. Centrar imágenes del slider en mobile */
+@container aonlf (max-width: 768px) {
+    .aonlf .aonlf-slide__media img.aonlf-img {
+        object-position: center center;
+    }
+
+    /* 2. Orden en mobile: primero imagen, luego texto en Who We Support y Ways to Give */
+    .aonlf .aonlf-who__grid > .aonlf-who__media {
+        order: -1;
+    }
+
+    .aonlf .aonlf-who__grid > div:not(.aonlf-who__media) {
+        order: 0;
+    }
+
+    .aonlf .aonlf-give__grid > .aonlf-give__media {
+        order: -1;
+    }
+
+    .aonlf .aonlf-give__grid > .aonlf-give__list {
+        order: 0;
+    }
+
+    /* 3. Evitar cortes en imágenes con bordes redondeados en mobile */
+    .aonlf .aonlf-who__media,
+    .aonlf .aonlf-impact__media,
+    .aonlf .aonlf-give__media,
+    .aonlf .aonlf-give__media-ne {
+        min-width: 0;
+        max-width: 100%;
+        width: 100%;
+        overflow: hidden;
+        border-radius: 0.875em;
+        -webkit-mask-image: -webkit-radial-gradient(white, black);
+    }
+
+    .aonlf .aonlf-who__media img.aonlf-img,
+    .aonlf .aonlf-impact__media img.aonlf-img,
+    .aonlf .aonlf-give__media img.aonlf-img,
+    .aonlf .aonlf-give__media-ne img.aonlf-img {
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        min-height: 0;
+        object-fit: cover;
+        object-position: center top;
+    }
+}
+
+@media (max-width: 768px) {
+    .aonlf .aonlf-slide__media img.aonlf-img {
+        object-position: center center;
+    }
+
+    .aonlf .aonlf-who__grid > .aonlf-who__media {
+        order: -1;
+    }
+
+    .aonlf .aonlf-who__grid > div:not(.aonlf-who__media) {
+        order: 0;
+    }
+
+    .aonlf .aonlf-give__grid > .aonlf-give__media {
+        order: -1;
+    }
+
+    .aonlf .aonlf-give__grid > .aonlf-give__list {
+        order: 0;
+    }
+
+    .aonlf .aonlf-who__media,
+    .aonlf .aonlf-impact__media,
+    .aonlf .aonlf-give__media,
+    .aonlf .aonlf-give__media-ne {
+        min-width: 0;
+        max-width: 100%;
+        width: 100%;
+        overflow: hidden;
+        border-radius: 0.875em;
+        -webkit-mask-image: -webkit-radial-gradient(white, black);
+    }
+
+    .aonlf .aonlf-who__media img.aonlf-img,
+    .aonlf .aonlf-impact__media img.aonlf-img,
+    .aonlf .aonlf-give__media img.aonlf-img,
+    .aonlf .aonlf-give__media-ne img.aonlf-img {
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        min-height: 0;
+        object-fit: cover;
+        object-position: center top;
+    }
+}
 </style>
 
 <script>
